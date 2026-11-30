@@ -2014,6 +2014,51 @@ components:
         - type
         - model
       title: GroqThinkProvider
+    NvidiaThinkProviderVersion:
+      type: string
+      enum:
+        - v1
+      description: The REST API version for NVIDIA's chat completions API (OpenAI-compatible)
+      title: NvidiaThinkProviderVersion
+    NvidiaThinkProviderReasoningMode:
+      type: string
+      enum:
+        - none
+        - minimal
+        - low
+        - medium
+        - high
+      description: Sent to the model as reasoning_effort. Use it only with models that support reasoning effort
+      title: NvidiaThinkProviderReasoningMode
+    NvidiaThinkProvider:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+            - nvidia
+        version:
+          $ref: '#/components/schemas/NvidiaThinkProviderVersion'
+          description: The REST API version for NVIDIA's chat completions API (OpenAI-compatible)
+        model:
+          type: string
+          description: >-
+            NVIDIA model to use. The Deepgram-managed model is nvidia/nemotron-3.5-lightning-30b-a3b; GET
+            /v1/agent/settings/think/models lists the public provider and model catalog. With a custom endpoint, use any
+            model that endpoint serves.
+        temperature:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 2
+          description: NVIDIA temperature (0-2)
+        reasoning_mode:
+          $ref: '#/components/schemas/NvidiaThinkProviderReasoningMode'
+          description: Sent to the model as reasoning_effort. Use it only with models that support reasoning effort
+      required:
+        - type
+        - model
+      title: NvidiaThinkProvider
     DeepgramThinkProviderModel:
       type: string
       enum:
@@ -2090,6 +2135,7 @@ components:
         - $ref: '#/components/schemas/AnthropicThinkProvider'
         - $ref: '#/components/schemas/GoogleThinkProvider'
         - $ref: '#/components/schemas/GroqThinkProvider'
+        - $ref: '#/components/schemas/NvidiaThinkProvider'
         - $ref: '#/components/schemas/DeepgramThinkProvider'
       title: ThinkSettingsV1Provider
     ThinkSettingsV1Endpoint:
@@ -2103,8 +2149,10 @@ components:
           additionalProperties:
             type: string
           description: Custom headers for the endpoint
-      description: |
-        Optional for non-Deepgram LLM providers. When present, must include url field and headers object
+      description: >
+        Omit for deepgram: a deepgram provider with an endpoint is rejected with INVALID_SETTINGS. Optional for open_ai,
+        anthropic, google, groq, and nvidia, where Deepgram provides managed LLMs. Required for aws_bedrock. When
+        present, must include url; headers is optional
       title: ThinkSettingsV1Endpoint
     ThinkSettingsV1FunctionsItemsParameters:
       type: object
@@ -2197,8 +2245,10 @@ components:
           $ref: '#/components/schemas/ThinkSettingsV1Provider'
         endpoint:
           $ref: '#/components/schemas/ThinkSettingsV1Endpoint'
-          description: |
-            Optional for non-Deepgram LLM providers. When present, must include url field and headers object
+          description: >
+            Omit for deepgram: a deepgram provider with an endpoint is rejected with INVALID_SETTINGS. Optional for
+            open_ai, anthropic, google, groq, and nvidia, where Deepgram provides managed LLMs. Required for
+            aws_bedrock. When present, must include url; headers is optional
         functions:
           type: array
           items:
@@ -3300,7 +3350,7 @@ components:
           description: Message type identifier for prompt update request
         prompt:
           type: string
-          description: The new system prompt to be used by the agent
+          description: Text appended to the current system prompt
       required:
         - type
         - prompt
