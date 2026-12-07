@@ -3095,6 +3095,47 @@ components:
         - provider
       description: AWS Bedrock models (custom models accepted)
       title: AgentThinkModelsV1ResponseModelsItems4
+    AgentThinkModelsV1ResponseModelsItems5:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The unique identifier of the NVIDIA model, for example nvidia/nemotron-3.5-lightning-30b-a3b
+        name:
+          type: string
+          description: The display name of the model
+        provider:
+          description: The provider of the model
+      required:
+        - id
+        - name
+        - provider
+      description: NVIDIA models
+      title: AgentThinkModelsV1ResponseModelsItems5
+    AgentThinkModelsV1ResponseModelsItemsOneOf6Id:
+      type: string
+      enum:
+        - think-fast
+        - phonellm-mini-alpha-2-fp8
+      description: The unique identifier of the Deepgram model
+      title: AgentThinkModelsV1ResponseModelsItemsOneOf6Id
+    AgentThinkModelsV1ResponseModelsItems6:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItemsOneOf6Id'
+          description: The unique identifier of the Deepgram model
+        name:
+          type: string
+          description: The display name of the model
+        provider:
+          description: The provider of the model
+      required:
+        - id
+        - name
+        - provider
+      description: Deepgram models (Early Access)
+      title: AgentThinkModelsV1ResponseModelsItems6
     AgentThinkModelsV1ResponseModelsItems:
       oneOf:
         - $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItems0'
@@ -3102,6 +3143,8 @@ components:
         - $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItems2'
         - $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItems3'
         - $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItems4'
+        - $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItems5'
+        - $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItems6'
       title: AgentThinkModelsV1ResponseModelsItems
     AgentThinkModelsV1Response:
       type: object
