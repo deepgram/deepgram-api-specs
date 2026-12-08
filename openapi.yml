@@ -2976,7 +2976,7 @@ servers:
     description: Base
 components:
   schemas:
-    AgentThinkModelsV1ResponseModelsItemsOneOf0Id:
+    AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingOpenAiId:
       type: string
       enum:
         - gpt-5
@@ -2988,163 +2988,165 @@ components:
         - gpt-4o
         - gpt-4o-mini
       description: The unique identifier of the OpenAI model
-      title: AgentThinkModelsV1ResponseModelsItemsOneOf0Id
-    AgentThinkModelsV1ResponseModelsItems0:
-      type: object
-      properties:
-        id:
-          $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItemsOneOf0Id'
-          description: The unique identifier of the OpenAI model
-        name:
-          type: string
-          description: The display name of the model
-        provider:
-          description: The provider of the model
-      required:
-        - id
-        - name
-        - provider
-      description: OpenAI models
-      title: AgentThinkModelsV1ResponseModelsItems0
-    AgentThinkModelsV1ResponseModelsItemsOneOf1Id:
+      title: AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingOpenAiId
+    AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingAnthropicId:
       type: string
       enum:
         - claude-3-5-haiku-latest
         - claude-sonnet-4-20250514
       description: The unique identifier of the Anthropic model
-      title: AgentThinkModelsV1ResponseModelsItemsOneOf1Id
-    AgentThinkModelsV1ResponseModelsItems1:
-      type: object
-      properties:
-        id:
-          $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItemsOneOf1Id'
-          description: The unique identifier of the Anthropic model
-        name:
-          type: string
-          description: The display name of the model
-        provider:
-          description: The provider of the model
-      required:
-        - id
-        - name
-        - provider
-      description: Anthropic models
-      title: AgentThinkModelsV1ResponseModelsItems1
-    AgentThinkModelsV1ResponseModelsItemsOneOf2Id:
+      title: AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingAnthropicId
+    AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGoogleId:
       type: string
       enum:
         - gemini-2.5-flash
         - gemini-2.0-flash
         - gemini-2.0-flash-lite
       description: The unique identifier of the Google model
-      title: AgentThinkModelsV1ResponseModelsItemsOneOf2Id
-    AgentThinkModelsV1ResponseModelsItems2:
-      type: object
-      properties:
-        id:
-          $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItemsOneOf2Id'
-          description: The unique identifier of the Google model
-        name:
-          type: string
-          description: The display name of the model
-        provider:
-          description: The provider of the model
-      required:
-        - id
-        - name
-        - provider
-      description: Google models
-      title: AgentThinkModelsV1ResponseModelsItems2
-    AgentThinkModelsV1ResponseModelsItemsOneOf3Id:
+      title: AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGoogleId
+    AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGroqId:
       type: string
       enum:
         - openai/gpt-oss-20b
       description: The unique identifier of the Groq model
-      title: AgentThinkModelsV1ResponseModelsItemsOneOf3Id
-    AgentThinkModelsV1ResponseModelsItems3:
-      type: object
-      properties:
-        id:
-          $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItemsOneOf3Id'
-          description: The unique identifier of the Groq model
-        name:
-          type: string
-          description: The display name of the model
-        provider:
-          description: The provider of the model
-      required:
-        - id
-        - name
-        - provider
-      description: Groq models
-      title: AgentThinkModelsV1ResponseModelsItems3
-    AgentThinkModelsV1ResponseModelsItems4:
-      type: object
-      properties:
-        id:
-          type: string
-          description: The unique identifier of the AWS Bedrock model (any model string accepted for BYO LLMs)
-        name:
-          type: string
-          description: The display name of the model
-        provider:
-          description: The provider of the model
-      required:
-        - id
-        - name
-        - provider
-      description: AWS Bedrock models (custom models accepted)
-      title: AgentThinkModelsV1ResponseModelsItems4
-    AgentThinkModelsV1ResponseModelsItems5:
-      type: object
-      properties:
-        id:
-          type: string
-          description: The unique identifier of the NVIDIA model, for example nvidia/nemotron-3.5-lightning-30b-a3b
-        name:
-          type: string
-          description: The display name of the model
-        provider:
-          description: The provider of the model
-      required:
-        - id
-        - name
-        - provider
-      description: NVIDIA models
-      title: AgentThinkModelsV1ResponseModelsItems5
-    AgentThinkModelsV1ResponseModelsItemsOneOf6Id:
+      title: AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGroqId
+    AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingDeepgramId:
       type: string
       enum:
         - think-fast
         - phonellm-mini-alpha-2-fp8
       description: The unique identifier of the Deepgram model
-      title: AgentThinkModelsV1ResponseModelsItemsOneOf6Id
-    AgentThinkModelsV1ResponseModelsItems6:
-      type: object
-      properties:
-        id:
-          $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItemsOneOf6Id'
-          description: The unique identifier of the Deepgram model
-        name:
-          type: string
-          description: The display name of the model
-        provider:
-          description: The provider of the model
-      required:
-        - id
-        - name
-        - provider
-      description: Deepgram models (Early Access)
-      title: AgentThinkModelsV1ResponseModelsItems6
+      title: AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingDeepgramId
     AgentThinkModelsV1ResponseModelsItems:
       oneOf:
-        - $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItems0'
-        - $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItems1'
-        - $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItems2'
-        - $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItems3'
-        - $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItems4'
-        - $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItems5'
-        - $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItems6'
+        - type: object
+          properties:
+            provider:
+              type: string
+              enum:
+                - open_ai
+              description: 'Discriminator value: open_ai'
+            id:
+              $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingOpenAiId'
+              description: The unique identifier of the OpenAI model
+            name:
+              type: string
+              description: The display name of the model
+          required:
+            - provider
+            - id
+            - name
+          description: OpenAI models
+        - type: object
+          properties:
+            provider:
+              type: string
+              enum:
+                - anthropic
+              description: 'Discriminator value: anthropic'
+            id:
+              $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingAnthropicId'
+              description: The unique identifier of the Anthropic model
+            name:
+              type: string
+              description: The display name of the model
+          required:
+            - provider
+            - id
+            - name
+          description: Anthropic models
+        - type: object
+          properties:
+            provider:
+              type: string
+              enum:
+                - google
+              description: 'Discriminator value: google'
+            id:
+              $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGoogleId'
+              description: The unique identifier of the Google model
+            name:
+              type: string
+              description: The display name of the model
+          required:
+            - provider
+            - id
+            - name
+          description: Google models
+        - type: object
+          properties:
+            provider:
+              type: string
+              enum:
+                - groq
+              description: 'Discriminator value: groq'
+            id:
+              $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingGroqId'
+              description: The unique identifier of the Groq model
+            name:
+              type: string
+              description: The display name of the model
+          required:
+            - provider
+            - id
+            - name
+          description: Groq models
+        - type: object
+          properties:
+            provider:
+              type: string
+              enum:
+                - aws_bedrock
+              description: 'Discriminator value: aws_bedrock'
+            id:
+              type: string
+              description: The unique identifier of the AWS Bedrock model (any model string accepted for BYO LLMs)
+            name:
+              type: string
+              description: The display name of the model
+          required:
+            - provider
+            - id
+            - name
+          description: AWS Bedrock models (custom models accepted)
+        - type: object
+          properties:
+            provider:
+              type: string
+              enum:
+                - nvidia
+              description: 'Discriminator value: nvidia'
+            id:
+              type: string
+              description: The unique identifier of the NVIDIA model, for example nvidia/nemotron-3.5-lightning-30b-a3b
+            name:
+              type: string
+              description: The display name of the model
+          required:
+            - provider
+            - id
+            - name
+          description: NVIDIA models
+        - type: object
+          properties:
+            provider:
+              type: string
+              enum:
+                - deepgram
+              description: 'Discriminator value: deepgram'
+            id:
+              $ref: '#/components/schemas/AgentThinkModelsV1ResponseModelsItemsDiscriminatorMappingDeepgramId'
+              description: The unique identifier of the Deepgram model
+            name:
+              type: string
+              description: The display name of the model
+          required:
+            - provider
+            - id
+            - name
+          description: Deepgram models (Early Access)
+      discriminator:
+        propertyName: provider
       title: AgentThinkModelsV1ResponseModelsItems
     AgentThinkModelsV1Response:
       type: object
