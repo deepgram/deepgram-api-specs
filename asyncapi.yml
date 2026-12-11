@@ -1506,15 +1506,8 @@ components:
       enum:
         - linear16
         - linear32
-        - flac
         - alaw
         - mulaw
-        - amr-nb
-        - amr-wb
-        - opus
-        - ogg-opus
-        - speex
-        - g729
       default: linear16
       description: Audio encoding format
       title: ChannelsAgentV1MessagesAgentV1SettingsAudioInputEncoding
