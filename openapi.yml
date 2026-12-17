@@ -4369,7 +4369,10 @@ components:
       properties:
         text:
           type: string
-          description: The text content to be converted to speech
+          description: >-
+            Text to convert to speech. The limit is 2,000 characters per REST request. Requests that exceed the limit
+            return HTTP `413`. Split longer inputs at sentence boundaries into chunks of 2,000 characters or fewer and
+            send each chunk in a separate request.
       required:
         - text
       description: Request body for text-to-speech conversion
@@ -5990,7 +5993,9 @@ components:
         text:
           type: string
           description: >-
-            The text content to be converted to speech. For English, German, Dutch, French, Hindi, Italian, Japanese,
+            Text to convert to speech. The limit is 2,000 characters per REST request. Requests that exceed the limit
+            return HTTP `413`. Split longer inputs at sentence boundaries into chunks of 2,000 characters or fewer and
+            send each chunk in a separate request. For English, German, Dutch, French, Hindi, Italian, Japanese,
             Portuguese, Russian and Spanish, the server normalizes the text (numbers, dates, abbreviations) before
             synthesis; the other languages are in Early Access without text normalization, so write numbers and dates
             out in words. May contain inline pause controls (`\{pause:500ms\}`, 500-3000 ms in 100 ms steps, at most 8
