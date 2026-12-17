@@ -4232,8 +4232,18 @@ components:
       type: string
       enum:
         - flux-general-en
+        - flux-general-en-v1.0
+        - flux-general-en-v1.5
         - flux-general-multi
-      description: Defines the AI model used to process submitted audio.
+        - flux-general-multi-v1.0
+        - flux-general-multi-v1.5
+      description: |
+        Defines the AI model used to process submitted audio. Pass a bare name to
+        use the current default version for that model family, or a versioned name
+        to pin an exact model. Only the bare name and the exact versions listed
+        here are accepted. Shorter forms, such as `flux-general-en-v1`, are
+        rejected with a `400`, and so is a version that is not published. The
+        `Connected` message reports which model served the request.
       title: ListenV2Model
     ListenV2Encoding:
       type: string
@@ -4287,10 +4297,13 @@ components:
           items:
             type: string
       description: |
-        Language hints constrain and prioritize language detection for the
-        flux-general-multi model. Pass multiple language_hint query parameters
+        Language hints constrain and prioritize language detection for Flux
+        Multilingual models. Pass multiple language_hint query parameters
         to specify multiple language codes. Empty values are rejected.
-        Only valid when model is flux-general-multi.
+        Only valid when model is `flux-general-multi`, `flux-general-multi-v1.0`,
+        or `flux-general-multi-v1.5`. Supported codes depend on the model
+        version: `flux-general-multi-v1.0` supports 10 languages and
+        `flux-general-multi-v1.5` supports 55.
       title: ListenV2LanguageHint
     ListenV2ProfanityFilter:
       type: string
@@ -4342,6 +4355,20 @@ components:
         - Connected
       description: Message type identifier
       title: ChannelsListenV2MessagesListenV2ConnectedType
+    ChannelsListenV2MessagesListenV2ConnectedModelInfoItems:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          description: The unique identifier of the model
+        name:
+          type: string
+          description: The resolved model name, including its version, such as `flux-general-en-v1.0`
+      required:
+        - uuid
+        - name
+      title: ChannelsListenV2MessagesListenV2ConnectedModelInfoItems
     ListenV2_ListenV2Connected:
       type: object
       properties:
@@ -4359,6 +4386,15 @@ components:
             Starts at `0` and increments for each message the server sends
             to the client.  This includes messages of other types, like
             `TurnInfo` messages.
+        model_info:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChannelsListenV2MessagesListenV2ConnectedModelInfoItems'
+          description: |
+            The models serving this request. When you request a bare model name,
+            such as `flux-general-en`, this reports the exact versioned model
+            that served the stream. This field is omitted when no model
+            information is available.
       required:
         - type
         - request_id
@@ -4408,6 +4444,11 @@ components:
           format: double
           minimum: 0
           description: The end time of the word
+        language:
+          type: string
+          description: |
+            The language code attributed to this word. Only present when
+            `flux-general-multi-v1.5` serves the stream.
       required:
         - word
         - confidence
@@ -4493,7 +4534,7 @@ components:
             type: string
           description: |
             Detected languages sorted by descending frequency in the
-            transcript. Only present when the flux-general-multi model
+            transcript. Only present when a Flux Multilingual model
             detects languages in the audio.
         languages_hinted:
           type: array
@@ -4561,7 +4602,7 @@ components:
           items:
             type: string
           description: |
-            The currently active language hints. Only applicable to the flux-general-multi model.
+            The currently active language hints. Only applicable to Flux Multilingual models.
         numerals:
           $ref: '#/components/schemas/ListenV2ConfigureNumerals'
           default: false
@@ -4749,8 +4790,9 @@ components:
             type: string
           description: |
             Language hints to constrain and prioritize language detection.
-            Only valid when the model is flux-general-multi. If this field is not supplied,
-            the session will continue to use the currently configured value.
+            Only valid on Flux Multilingual models (`flux-general-multi` and its
+            versioned names). If this field is not supplied, the session will
+            continue to use the currently configured value.
         numerals:
           $ref: '#/components/schemas/ListenV2ConfigureNumerals'
           default: false
